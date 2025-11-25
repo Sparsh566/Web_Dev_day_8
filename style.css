@@ -1,0 +1,466 @@
+/* Batman Theme Color Palette */
+:root {
+    --bat-black: #0a0a0a;
+    --bat-dark-gray: #1a1a1a;
+    --bat-gray: #2a2a2a;
+    --bat-yellow: #ffd700;
+    --bat-gold: #ffb700;
+    --bat-light-gray: #888;
+    --bat-blue: #1e3a5f;
+    --bat-purple: #6a0dad;
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bat-black);
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* Navbar Styles */
+#mainNav {
+    background: linear-gradient(180deg, var(--bat-black) 0%, var(--bat-dark-gray) 100%);
+    border-bottom: 2px solid var(--bat-yellow);
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--bat-yellow) !important;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--bat-yellow);
+}
+
+.bat-logo {
+    font-size: 1.8rem;
+    animation: batFloat 3s ease-in-out infinite;
+}
+
+@keyframes batFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.nav-link {
+    color: #ccc !important;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    position: relative;
+    margin: 0 10px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--bat-yellow);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 80%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--bat-yellow) !important;
+    text-shadow: 0 0 10px var(--bat-yellow);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--bat-black) 0%, var(--bat-blue) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.bat-signal-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+    animation: signalPulse 4s ease-in-out infinite;
+}
+
+@keyframes signalPulse {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.bat-symbol {
+    font-size: 8rem;
+    animation: batGlow 2s ease-in-out infinite;
+    text-shadow: 0 0 30px var(--bat-yellow);
+}
+
+@keyframes batGlow {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.glowing-text {
+    color: var(--bat-yellow);
+    text-shadow: 0 0 20px var(--bat-yellow), 0 0 40px var(--bat-gold);
+    animation: textGlow 3s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+    0%, 100% { text-shadow: 0 0 20px var(--bat-yellow); }
+    50% { text-shadow: 0 0 40px var(--bat-yellow), 0 0 60px var(--bat-gold); }
+}
+
+.hero-section p {
+    color: #ccc;
+    font-size: 1.3rem;
+}
+
+/* Buttons */
+.btn-batman {
+    background: linear-gradient(45deg, var(--bat-yellow), var(--bat-gold));
+    color: var(--bat-black);
+    border: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 12px 35px;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-batman:hover {
+    background: linear-gradient(45deg, var(--bat-gold), var(--bat-yellow));
+    color: var(--bat-black);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(255, 215, 0, 0.6);
+}
+
+.pulse-btn {
+    animation: btnPulse 2s ease-in-out infinite;
+}
+
+@keyframes btnPulse {
+    0%, 100% { box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4); }
+    50% { box-shadow: 0 4px 30px rgba(255, 215, 0, 0.8); }
+}
+
+.btn-batman-outline {
+    background: transparent;
+    color: var(--bat-yellow);
+    border: 2px solid var(--bat-yellow);
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 8px 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-batman-outline:hover {
+    background: var(--bat-yellow);
+    color: var(--bat-black);
+    border-color: var(--bat-yellow);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
+}
+
+/* Blog Section */
+.gotham-bg {
+    background: linear-gradient(180deg, var(--bat-dark-gray) 0%, var(--bat-black) 100%);
+    position: relative;
+}
+
+.gotham-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255, 215, 0, 0.03) 50px, rgba(255, 215, 0, 0.03) 51px);
+    pointer-events: none;
+}
+
+.section-title {
+    color: var(--bat-yellow);
+    text-shadow: 0 0 20px var(--bat-yellow);
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+}
+
+.bat-divider {
+    display: inline-block;
+    padding: 0 30px;
+}
+
+/* Cards */
+.bat-card {
+    background: linear-gradient(135deg, var(--bat-gray) 0%, var(--bat-dark-gray) 100%);
+    border: 2px solid var(--bat-yellow);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    height: 100%;
+}
+
+.bat-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+    border-color: var(--bat-gold);
+}
+
+.card-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    filter: brightness(0.7);
+}
+
+.bat-card:hover .card-img-top {
+    transform: scale(1.1);
+    filter: brightness(0.9);
+}
+
+.card-overlay {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+}
+
+.card-body {
+    padding: 1.5rem;
+    color: #ddd;
+}
+
+.card-title {
+    color: var(--bat-yellow);
+    font-weight: bold;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.card-text {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+/* Badges */
+.badge {
+    padding: 8px 15px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 20px;
+}
+
+.badge-batman {
+    background: linear-gradient(45deg, var(--bat-yellow), var(--bat-gold));
+    color: var(--bat-black);
+}
+
+.badge-joker {
+    background: linear-gradient(45deg, #6a0dad, #9d4edd);
+    color: white;
+}
+
+.badge-tech {
+    background: linear-gradient(45deg, #00bfff, #1e90ff);
+    color: white;
+}
+
+.badge-robin {
+    background: linear-gradient(45deg, #dc143c, #ff6347);
+    color: white;
+}
+
+.badge-arkham {
+    background: linear-gradient(45deg, #228b22, #32cd32);
+    color: white;
+}
+
+.badge-wayne {
+    background: linear-gradient(45deg, #4169e1, #6495ed);
+    color: white;
+}
+
+/* Pagination */
+.pagination {
+    gap: 10px;
+}
+
+.bat-page {
+    background-color: var(--bat-gray);
+    border: 2px solid var(--bat-yellow);
+    color: var(--bat-yellow);
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.bat-page:hover {
+    background-color: var(--bat-yellow);
+    color: var(--bat-black);
+    border-color: var(--bat-gold);
+}
+
+.page-item.active .bat-page {
+    background-color: var(--bat-yellow);
+    color: var(--bat-black);
+    border-color: var(--bat-gold);
+}
+
+.page-item.disabled .bat-page {
+    background-color: var(--bat-dark-gray);
+    border-color: var(--bat-light-gray);
+    color: var(--bat-light-gray);
+}
+
+/* Bat-Signal Section */
+.bat-signal-section {
+    background: linear-gradient(135deg, var(--bat-blue) 0%, var(--bat-black) 100%);
+    border-top: 2px solid var(--bat-yellow);
+    border-bottom: 2px solid var(--bat-yellow);
+    position: relative;
+    overflow: hidden;
+}
+
+.bat-signal-icon {
+    font-size: 4rem;
+    animation: signalSpin 10s linear infinite;
+}
+
+@keyframes signalSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.bat-input {
+    background-color: var(--bat-gray);
+    border: 2px solid var(--bat-yellow);
+    color: white;
+    padding: 12px 20px;
+}
+
+.bat-input:focus {
+    background-color: var(--bat-dark-gray);
+    border-color: var(--bat-gold);
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.bat-input::placeholder {
+    color: var(--bat-light-gray);
+}
+
+/* Footer */
+.batcave-footer {
+    background: linear-gradient(180deg, var(--bat-black) 0%, #000000 100%);
+    border-top: 3px solid var(--bat-yellow);
+}
+
+.batcave-footer h5,
+.batcave-footer h6 {
+    color: var(--bat-yellow);
+    font-weight: bold;
+    text-shadow: 0 0 10px var(--bat-yellow);
+}
+
+.footer-link {
+    color: #ccc;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-link:hover {
+    color: var(--bat-yellow);
+    transform: translateX(5px);
+    text-shadow: 0 0 10px var(--bat-yellow);
+}
+
+.social-icon {
+    font-size: 1.8rem;
+    color: var(--bat-yellow);
+    margin: 0 12px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.social-icon:hover {
+    color: var(--bat-gold);
+    transform: translateY(-5px) scale(1.2);
+    text-shadow: 0 0 20px var(--bat-yellow);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 80vh;
+        padding: 40px 20px;
+    }
+    
+    .bat-symbol {
+        font-size: 5rem;
+    }
+    
+    .glowing-text {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .bat-signal-bg {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bat-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bat-yellow);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--bat-gold);
+}
